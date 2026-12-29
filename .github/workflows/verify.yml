@@ -1,0 +1,59 @@
+name: CatalogIQ engineering checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Validate syntax
+        run: |
+          node --check engine.js
+          node --check app.js
+          node --check cli.cjs
+      - name: Unit and contract tests with coverage gates
+        run: node --test --experimental-test-coverage --test-coverage-include=engine.js --test-coverage-lines=95 --test-coverage-branches=90 --test-coverage-functions=95 tests/*.test.cjs
+      - name: Validate synthetic hold result
+        shell: bash
+        run: |
+          code=0
+          node cli.cjs --demo --json review.json --csv exceptions.csv || code=$?
+          test "$code" -eq 2
+          node -e 'const r=require("./review.json"); if(r.gate!=="hold"||r.stats.proposals!==4||r.stats.blockers!==13) process.exit(1)'
+      - uses: actions/upload-artifact@v6
+        with:
+          name: review-node-${{ matrix.node }}
+          path: |
+            review.json
+            exceptions.csv
+  browser:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser test dependencies
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Test file imports, downloads, UI and mobile
+        run: python tests/browser_check.py
+      - uses: actions/upload-artifact@v6
+        with:
+          name: browser-previews
+          path: |
+            preview/desktop.png
+            preview/mobile.png
+            preview/inventory.png
