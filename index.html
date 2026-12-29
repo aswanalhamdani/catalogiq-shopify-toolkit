@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Local-first Shopify catalog quality, ERP inventory reconciliation and fitment audit workbench.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>CatalogIQ — Commerce data governance toolkit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="layout">
+<aside class="rail" aria-label="Workspace navigation">
+  <div class="brand"><span class="brandmark" aria-hidden="true">▰<span>▰</span></span><div><strong>Catalog<span>IQ</span></strong><small>Commerce data workbench</small></div></div>
+  <nav class="nav" aria-label="Audit workspace">
+    <button class="navitem active" data-view="overview" aria-current="page"><span aria-hidden="true">▦</span> Overview</button>
+    <button class="navitem" data-view="exceptions"><span aria-hidden="true">◈</span> Exceptions <b id="navCount">—</b></button>
+    <button class="navitem" data-view="proposals"><span aria-hidden="true">⇄</span> Inventory review</button>
+    <button class="navitem" data-view="sources"><span aria-hidden="true">□</span> Data sources</button>
+  </nav>
+  <div class="rail-bottom"><span class="indicator"></span> Local analysis only<small>No API credentials or live writes.</small><div class="byline">Engineering portfolio · Aswan Alhamdani</div></div>
+</aside>
+<main id="main" class="work">
+  <header class="topbar"><div class="breadcrumb"><span>CatalogIQ</span> <span aria-hidden="true">/</span> <strong id="pageName">Overview</strong></div><div class="top-actions"><span id="modeBadge" class="mode"><i></i> Synthetic demo</span><button id="loadDemo" class="button quiet">Load demo</button><button id="startCustom" class="button primary">New audit <span aria-hidden="true">＋</span></button></div></header>
+  <div class="content">
+    <section id="view-overview" class="view">
+      <div class="pageintro"><div><p class="eyebrow">Shopify · ERP · fitment</p><h1>Catalog control center</h1><p>Detect catalog defects, reconcile inventory and assess compatibility before a release.</p></div><div class="introactions"><button class="button outline" data-jump="sources">Manage sources</button><button class="button dark" id="exportJSON">Export review plan <span aria-hidden="true">↗</span></button></div></div>
+      <div id="emptyOverview" class="panel empty hidden"><h2>Start with a catalog export</h2><p>Import Shopify product/variant JSONL. Add location-level inventory and fitment CSVs for deeper checks.</p><button class="button primary" data-jump="sources">Import data</button></div>
+      <div id="dashboard">
+        <div id="gatePanel" class="gate"><div class="gateicon" aria-hidden="true">!</div><div><p id="gateKicker" class="gate-kicker">Release readiness</p><h2 id="gateTitle">Hold for review</h2><p id="gateDescription"></p></div><button class="button gatebutton" data-jump="exceptions">Review exceptions <span aria-hidden="true">→</span></button></div>
+        <div class="metrics" id="metrics" aria-label="Audit metrics"></div>
+        <div class="overview-grid">
+          <section class="panel domainpanel"><div class="panel-head"><div><h2>Exception profile</h2><p>Blocking and advisory findings by workstream</p></div><div class="legend"><span><i class="legend-block"></i> Blocker</span><span><i class="legend-warn"></i> Warning</span></div></div><div id="domainBars" class="bars"></div><div class="panel-foot"><span id="coverageNote"></span><button class="textlink" data-jump="exceptions">Open exception queue →</button></div></section>
+          <section class="panel reconpanel"><div class="panel-head"><div><h2>Inventory reconciliation</h2><p>Exact item/location comparisons</p></div></div><div class="recongraph"><div id="reconDonut" class="donut"><strong id="reconTotal">—</strong><span>compared</span></div><div id="reconLegend" class="reconlegend"></div></div><div class="panel-foot"><span>ERP target versus Shopify available</span><button class="textlink" data-jump="proposals">Review →</button></div></section>
+        </div>
+        <section class="panel priority-panel"><div class="panel-head"><div><h2>Priority exceptions</h2><p>Resolve blocking conditions before advancing a catalog change.</p></div><button class="button outline compact" data-jump="exceptions">View all</button></div><div class="table-wrap"><table><thead><tr><th>Exception</th><th>Workstream</th><th>SKU / entity</th><th>Severity</th><th><span class="sr-only">Details</span></th></tr></thead><tbody id="priorityRows"></tbody></table></div></section>
+      </div>
+    </section>
+    <section id="view-exceptions" class="view hidden"><div class="pageintro"><div><p class="eyebrow">Quality gate</p><h1>Exception queue</h1><p>Inspect specific violations and the recommended review for each record.</p></div><button class="button dark" id="exportCSV">Export exceptions CSV <span aria-hidden="true">↗</span></button></div>
+      <div class="panel exception-panel"><div class="filters"><label>Search<input type="search" id="search" placeholder="SKU, exception or entity"></label><label>Workstream<select id="domain"><option value="">All workstreams</option><option>Catalog</option><option>Inventory</option><option>Fitment</option></select></label><label>Severity<select id="severity"><option value="">All severities</option><option value="blocker">Blocking</option><option value="warning">Advisory</option></select></label><button class="button outline" id="clearFilters">Clear filters</button></div><p class="resultcount" id="resultCount" aria-live="polite"></p><div class="table-wrap"><table><thead><tr><th>Exception</th><th>Workstream</th><th>SKU / entity</th><th>Severity</th><th><span class="sr-only">Details</span></th></tr></thead><tbody id="exceptionRows"></tbody></table></div><div class="pagination"><button class="button outline compact" id="prevPage">← Previous</button><span id="pageLabel">Page 1</span><button class="button outline compact" id="nextPage">Next →</button></div></div>
+    </section>
+    <section id="view-proposals" class="view hidden"><div class="pageintro"><div><p class="eyebrow">Reconciliation review</p><h1>Inventory proposals</h1><p>Review location-specific variances with the expected current value and proposed ERP target.</p></div><button class="button dark" id="exportFromProposals">Export review plan ↗</button></div><div class="notice"><strong>Review only.</strong> No adjustments are executed. Re-read both sources and verify the expected current quantity before approving a separate production change. Missing, ambiguous and stale inputs never become a zero quantity.</div><section class="panel"><div class="panel-head"><div><h2>Comparable variances</h2><p id="proposalCount"></p></div></div><div class="table-wrap"><table><thead><tr><th>SKU / location</th><th>Shopify available</th><th>ERP target</th><th>Variance</th><th>Status</th><th><span class="sr-only">Details</span></th></tr></thead><tbody id="proposalRows"></tbody></table></div><div class="pagination"><button class="button outline compact" id="prevProposal">← Previous</button><span id="proposalPageLabel">Page 1</span><button class="button outline compact" id="nextProposal">Next →</button></div></section></section>
+    <section id="view-sources" class="view hidden"><div class="pageintro"><div><p class="eyebrow">Import & validation</p><h1>Data sources</h1><p>Choose files from your device. They stay in this browser session and are never transmitted.</p></div><button class="button dark" id="runAudit">Run audit <span aria-hidden="true">→</span></button></div><div class="notice"><strong>Local-first by design.</strong> Each file is capped at 10 MiB and 50,000 rows or lines. Starting a personal audit clears all demo files. Close or reload the page to discard local input.</div><div class="source-grid" id="sourceCards"></div><div class="panel settings"><div><h2>Snapshot comparability</h2><p>Maximum difference between the Shopify and ERP snapshot timestamps. This checks relative time skew, not whether the data is current today.</p></div><label for="maxSkew">Maximum skew (hours)<input id="maxSkew" type="number" min="0" max="168" step="1" value="24"></label></div><div class="panel schemas"><h2>Expected source formats</h2><div class="schema-grid"><div><h3>Shopify catalog JSONL</h3><p>Product nodes and ProductVariant nodes linked by <code>__parentId</code>. Includes <code>inventoryItem.id</code> and <code>tracked</code>.</p><button class="textlink" id="downloadQuery">Download read-only GraphQL query ↓</button></div><div><h3>Shopify inventory CSV</h3><code>inventory_item_id,location_id,available,as_of</code></div><div><h3>ERP snapshot CSV</h3><code>sku,location_id,available,as_of</code><p>Map ERP locations to Shopify Location GIDs before import. Quantity semantics must match Shopify <em>available</em>.</p></div><div><h3>Fitment rules CSV</h3><code>sku,scope,year_from,year_to,make,model,engine</code><p>Use explicit UNIVERSAL or VEHICLE scope. Never infer a fit.</p></div></div></div><p id="importError" class="import-error" role="alert"></p></section>
+    <footer class="footer"><span>CatalogIQ · Independent technical demonstration by Aswan Alhamdani</span><span>Read-only · No merchant integration</span></footer>
+  </div>
+</main>
+</div>
+<dialog id="detailDialog" aria-labelledby="detailTitle"><div class="detail-head"><span id="detailSeverity" class="chip"></span><button id="closeDetail" class="close" aria-label="Close exception details">×</button></div><h2 id="detailTitle"></h2><p id="detailMessage"></p><dl id="detailFields" class="detailfields"></dl><div class="reviewbox"><h3>Recommended review</h3><p id="detailAction"></p></div><p class="muted small">This is a proposed review step, not an executed change.</p></dialog>
+<p id="toast" class="toast hidden" role="status" aria-live="polite"></p>
+<script src="engine.js"></script>
+<script src="demo.js"></script>
+<script src="app.js"></script>
+</body></html>
