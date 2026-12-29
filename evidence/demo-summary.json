@@ -1,0 +1,22 @@
+{
+  "mode": "synthetic demo",
+  "gate": "hold",
+  "checks": {
+    "catalog": "checked",
+    "inventory": "checked",
+    "fitment": "checked"
+  },
+  "stats": {
+    "products": 12,
+    "variants": 16,
+    "catalogClean": 13,
+    "blockers": 13,
+    "warnings": 3,
+    "matched": 11,
+    "drift": 4,
+    "uncompared": 3,
+    "fitCovered": 10,
+    "proposals": 4
+  },
+  "notice": "Read-only local analysis; proposals are not executable updates. Re-read, verify, approve, and reconcile before any external change."
+}

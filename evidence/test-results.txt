@@ -1,0 +1,54 @@
+✔ CLI writes JSON and CSV and returns intentional hold exit code 2 (139.219033ms)
+✔ CLI refuses to overwrite existing output (84.680609ms)
+✔ CLI invalid argument and mixed demo/custom fail closed (251.639365ms)
+✔ CLI clean catalog-only input has partial exit code 3 (306.499097ms)
+✔ CSV handles quoted commas, escaped quotes, BOM and CRLF (2.773443ms)
+✔ CSV rejects unterminated quotes and ambiguous column widths (0.678769ms)
+✔ Shopify JSONL joins variants by parent GID independent of file ordering (2.094193ms)
+✔ missing optional files are explicitly not checked (0.326871ms)
+✔ complete matching inventory and explicit universal fitment pass (1.238268ms)
+✔ duplicate SKU normalized without silently picking a variant (0.541313ms)
+✔ reconciliation uses quantity difference and expected current quantity, never writes (0.368303ms)
+✔ out-of-window inventory snapshots never produce a quantity proposal (0.393771ms)
+✔ universal plus vehicle scope is blocked (0.291448ms)
+✔ malformed JSONL rejects the entire import instead of skipping records (0.508143ms)
+✔ CSV export neutralizes spreadsheet formula strings (0.734512ms)
+✔ invalid or unrecognized JSONL objects fail closed (0.284146ms)
+✔ CSV schema and bad quote handling (0.425709ms)
+✔ Shopify variant identity and missing catalog fields block (1.362225ms)
+✔ zero price and invalid compare-at are review warnings, not blockers (0.312249ms)
+✔ duplicate inventory item identity blocks both variants (0.150165ms)
+✔ duplicate ERP inventory rows cannot propose adjustments (0.155674ms)
+✔ duplicate Shopify inventory rows cannot propose adjustments (0.22676ms)
+✔ location mismatch cannot be converted to zero (0.36027ms)
+✔ bad quantity/timestamp/identity never creates a proposal (0.2403ms)
+✔ unmapped SKU and inventory identity block (0.235043ms)
+✔ untracked catalog item is not compared (0.320001ms)
+✔ negative available values compare as signed inventory without clamping (0.387361ms)
+✔ extreme integer delta is blocked (0.296976ms)
+✔ exact timestamp tolerance boundary is accepted and skew policy is bounded (0.424948ms)
+✔ empty inventory and fitment files are not evidence of completeness (0.241712ms)
+✔ fitment validation rejects unknown scope, unmapped SKU, universal constraints, invalid ranges (0.35348ms)
+✔ overlap detects repeated range but not disjoint or different configuration (0.292178ms)
+✔ duplicate universal is a warning (0.19995ms)
+✔ CSV schema import and unknown type guards (0.337857ms)
+✔ duplicate product parent prevents inventory adjustment even with valid variant GID (0.251888ms)
+✔ audit exports structured review-only proposals with timestamped expected current (0.356716ms)
+✔ product-only import cannot be treated as a complete catalog (0.129234ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 997.410303
+ℹ start of coverage report
+ℹ ----------------------------------------------------------
+ℹ file      | line % | branch % | funcs % | uncovered lines
+ℹ ----------------------------------------------------------
+ℹ engine.js |  99.51 |    96.77 |  100.00 | 5
+ℹ ----------------------------------------------------------
+ℹ all files |  99.51 |    96.77 |  100.00 | 
+ℹ ----------------------------------------------------------
+ℹ end of coverage report

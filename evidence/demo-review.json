@@ -1,0 +1,304 @@
+{
+  "schemaVersion": 1,
+  "gate": "hold",
+  "checks": {
+    "catalog": "checked",
+    "inventory": "checked",
+    "fitment": "checked"
+  },
+  "stats": {
+    "products": 12,
+    "variants": 16,
+    "catalogClean": 13,
+    "blockers": 13,
+    "warnings": 3,
+    "matched": 11,
+    "drift": 4,
+    "uncompared": 3,
+    "fitCovered": 10,
+    "proposals": 4
+  },
+  "issues": [
+    {
+      "id": "EX-0001",
+      "severity": "warning",
+      "domain": "Catalog",
+      "code": "ZERO_PRICE",
+      "sku": "RI-400",
+      "entity": "gid://shopify/ProductVariant/6",
+      "location": "",
+      "message": "Variant is priced at zero.",
+      "action": "Confirm that a free variant is intentional.",
+      "details": {}
+    },
+    {
+      "id": "EX-0002",
+      "severity": "warning",
+      "domain": "Catalog",
+      "code": "COMPARE_AT_PRICE",
+      "sku": "EV-500",
+      "entity": "gid://shopify/ProductVariant/7",
+      "location": "",
+      "message": "Compare-at price is invalid or not greater than selling price.",
+      "action": "Review the promotion before changing any pricing.",
+      "details": {}
+    },
+    {
+      "id": "EX-0003",
+      "severity": "blocker",
+      "domain": "Catalog",
+      "code": "INVALID_PRICE",
+      "sku": "ME-600",
+      "entity": "gid://shopify/ProductVariant/8",
+      "location": "",
+      "message": "Price is missing or not a nonnegative two-decimal amount.",
+      "action": "Validate the price against the approved price source.",
+      "details": {}
+    },
+    {
+      "id": "EX-0004",
+      "severity": "blocker",
+      "domain": "Catalog",
+      "code": "DUPLICATE_SKU",
+      "sku": "PI-1201",
+      "entity": "gid://shopify/ProductVariant/15",
+      "location": "",
+      "message": "SKU matches another variant after trim/case normalization.",
+      "action": "Resolve SKU ownership; never select an arbitrary variant.",
+      "details": {}
+    },
+    {
+      "id": "EX-0005",
+      "severity": "blocker",
+      "domain": "Catalog",
+      "code": "DUPLICATE_SKU",
+      "sku": "pi-1201",
+      "entity": "gid://shopify/ProductVariant/16",
+      "location": "",
+      "message": "SKU matches another variant after trim/case normalization.",
+      "action": "Resolve SKU ownership; never select an arbitrary variant.",
+      "details": {}
+    },
+    {
+      "id": "EX-0006",
+      "severity": "blocker",
+      "domain": "Inventory",
+      "code": "INVENTORY_DRIFT",
+      "sku": "AT-100",
+      "entity": "AT-100",
+      "location": "gid://shopify/Location/501",
+      "message": "Shopify available 12 differs from ERP target 16.",
+      "action": "Review the variance; re-read both sources and approve any adjustment externally.",
+      "details": {
+        "inventoryItemId": "gid://shopify/InventoryItem/1",
+        "variantId": "gid://shopify/ProductVariant/1",
+        "current": 12,
+        "target": 16,
+        "delta": 4,
+        "shopAsOf": "2026-12-28T12:00:00Z",
+        "erpAsOf": "2026-12-28T12:00:00Z"
+      }
+    },
+    {
+      "id": "EX-0007",
+      "severity": "blocker",
+      "domain": "Inventory",
+      "code": "INVENTORY_DRIFT",
+      "sku": "AT-101",
+      "entity": "AT-101",
+      "location": "gid://shopify/Location/502",
+      "message": "Shopify available 16 differs from ERP target 14.",
+      "action": "Review the variance; re-read both sources and approve any adjustment externally.",
+      "details": {
+        "inventoryItemId": "gid://shopify/InventoryItem/2",
+        "variantId": "gid://shopify/ProductVariant/2",
+        "current": 16,
+        "target": 14,
+        "delta": -2,
+        "shopAsOf": "2026-12-28T12:00:00Z",
+        "erpAsOf": "2026-12-28T12:00:00Z"
+      }
+    },
+    {
+      "id": "EX-0008",
+      "severity": "blocker",
+      "domain": "Inventory",
+      "code": "INVENTORY_DRIFT",
+      "sku": "CA-301",
+      "entity": "CA-301",
+      "location": "gid://shopify/Location/501",
+      "message": "Shopify available 5 differs from ERP target 8.",
+      "action": "Review the variance; re-read both sources and approve any adjustment externally.",
+      "details": {
+        "inventoryItemId": "gid://shopify/InventoryItem/5",
+        "variantId": "gid://shopify/ProductVariant/5",
+        "current": 5,
+        "target": 8,
+        "delta": 3,
+        "shopAsOf": "2026-12-28T12:00:00Z",
+        "erpAsOf": "2026-12-28T12:00:00Z"
+      }
+    },
+    {
+      "id": "EX-0009",
+      "severity": "blocker",
+      "domain": "Inventory",
+      "code": "INVENTORY_DRIFT",
+      "sku": "HO-700",
+      "entity": "HO-700",
+      "location": "gid://shopify/Location/501",
+      "message": "Shopify available 17 differs from ERP target 16.",
+      "action": "Review the variance; re-read both sources and approve any adjustment externally.",
+      "details": {
+        "inventoryItemId": "gid://shopify/InventoryItem/9",
+        "variantId": "gid://shopify/ProductVariant/9",
+        "current": 17,
+        "target": 16,
+        "delta": -1,
+        "shopAsOf": "2026-12-28T12:00:00Z",
+        "erpAsOf": "2026-12-28T12:00:00Z"
+      }
+    },
+    {
+      "id": "EX-0010",
+      "severity": "blocker",
+      "domain": "Inventory",
+      "code": "SNAPSHOT_SKEW",
+      "sku": "GL-800",
+      "entity": "GL-800",
+      "location": "gid://shopify/Location/501",
+      "message": "Snapshot timestamps differ by 72.0 hours.",
+      "action": "Refresh both sources within the permitted time window.",
+      "details": {
+        "maxSkewHours": 24,
+        "observedSkewHours": 72
+      }
+    },
+    {
+      "id": "EX-0011",
+      "severity": "blocker",
+      "domain": "Inventory",
+      "code": "MISSING_ERP_LEVEL",
+      "sku": "TR-900",
+      "entity": "gid://shopify/InventoryItem/11",
+      "location": "gid://shopify/Location/501",
+      "message": "Shopify level has no comparable ERP row.",
+      "action": "Obtain an ERP snapshot at the same location; never infer zero stock.",
+      "details": {}
+    },
+    {
+      "id": "EX-0012",
+      "severity": "blocker",
+      "domain": "Inventory",
+      "code": "NO_SHOP_SNAPSHOT",
+      "sku": "HI-1000",
+      "entity": "gid://shopify/ProductVariant/12",
+      "location": "",
+      "message": "Tracked variant has no Shopify snapshot rows.",
+      "action": "Export available quantities for each expected location.",
+      "details": {}
+    },
+    {
+      "id": "EX-0013",
+      "severity": "warning",
+      "domain": "Fitment",
+      "code": "OVERLAPPING_RANGE",
+      "sku": "AT-101",
+      "entity": "AT-101",
+      "location": "",
+      "message": "Overlapping year ranges for the same vehicle configuration.",
+      "action": "Confirm and consolidate redundant ranges without expanding coverage.",
+      "details": {}
+    },
+    {
+      "id": "EX-0014",
+      "severity": "blocker",
+      "domain": "Fitment",
+      "code": "FITMENT_SCOPE_CONFLICT",
+      "sku": "CA-301",
+      "entity": "CA-301",
+      "location": "",
+      "message": "Universal and vehicle-specific rules coexist.",
+      "action": "Select one explicit compatibility scope; never promote unknown fitment to universal.",
+      "details": {}
+    },
+    {
+      "id": "EX-0015",
+      "severity": "blocker",
+      "domain": "Fitment",
+      "code": "INVALID_VEHICLE_RULE",
+      "sku": "EV-500",
+      "entity": "EV-500",
+      "location": "",
+      "message": "Vehicle-specific rule has incomplete or invalid year/make/model/engine.",
+      "action": "Verify exact compatibility against the authoritative fitment source.",
+      "details": {}
+    },
+    {
+      "id": "EX-0016",
+      "severity": "blocker",
+      "domain": "Fitment",
+      "code": "MISSING_FITMENT",
+      "sku": "TI-1100",
+      "entity": "gid://shopify/ProductVariant/13",
+      "location": "",
+      "message": "Active SKU has no explicit fitment rule.",
+      "action": "Verify supported vehicles or explicitly confirmed universal scope.",
+      "details": {}
+    }
+  ],
+  "proposals": [
+    {
+      "exceptionId": "EX-0006",
+      "sku": "AT-100",
+      "inventoryItemId": "gid://shopify/InventoryItem/1",
+      "locationId": "gid://shopify/Location/501",
+      "expectedCurrent": 12,
+      "proposedTarget": 16,
+      "delta": 4,
+      "reviewRequired": true,
+      "shopAsOf": "2026-12-28T12:00:00Z",
+      "erpAsOf": "2026-12-28T12:00:00Z"
+    },
+    {
+      "exceptionId": "EX-0007",
+      "sku": "AT-101",
+      "inventoryItemId": "gid://shopify/InventoryItem/2",
+      "locationId": "gid://shopify/Location/502",
+      "expectedCurrent": 16,
+      "proposedTarget": 14,
+      "delta": -2,
+      "reviewRequired": true,
+      "shopAsOf": "2026-12-28T12:00:00Z",
+      "erpAsOf": "2026-12-28T12:00:00Z"
+    },
+    {
+      "exceptionId": "EX-0008",
+      "sku": "CA-301",
+      "inventoryItemId": "gid://shopify/InventoryItem/5",
+      "locationId": "gid://shopify/Location/501",
+      "expectedCurrent": 5,
+      "proposedTarget": 8,
+      "delta": 3,
+      "reviewRequired": true,
+      "shopAsOf": "2026-12-28T12:00:00Z",
+      "erpAsOf": "2026-12-28T12:00:00Z"
+    },
+    {
+      "exceptionId": "EX-0009",
+      "sku": "HO-700",
+      "inventoryItemId": "gid://shopify/InventoryItem/9",
+      "locationId": "gid://shopify/Location/501",
+      "expectedCurrent": 17,
+      "proposedTarget": 16,
+      "delta": -1,
+      "reviewRequired": true,
+      "shopAsOf": "2026-12-28T12:00:00Z",
+      "erpAsOf": "2026-12-28T12:00:00Z"
+    }
+  ],
+  "settings": {
+    "maxSkewHours": 24
+  },
+  "notice": "Read-only local analysis; proposals are not executable updates. Re-read, verify, approve, and reconcile before any external change."
+}

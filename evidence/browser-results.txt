@@ -1,0 +1,1 @@
+PASS: desktop dashboard, filter and detail, complete CSV export, 4 exact inventory deltas, JSON review export, isolation of custom mode, invalid file rejection and recovery, 4 local file imports, demo reset, mobile layout, keyboard dismissal, and no external requests/page errors.
