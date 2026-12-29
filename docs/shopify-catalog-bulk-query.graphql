@@ -1,0 +1,33 @@
+# Run this read-only bulk query through your authorized Shopify Admin GraphQL client.
+# Confirm the job COMPLETED successfully; download the full result (not partialDataUrl).
+mutation {
+  bulkOperationRunQuery(query: """
+    {
+      products {
+        edges {
+          node {
+            id
+            title
+            handle
+            status
+            variants {
+              edges {
+                node {
+                  id
+                  title
+                  sku
+                  price
+                  compareAtPrice
+                  inventoryItem { id tracked }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  """) {
+    bulkOperation { id status }
+    userErrors { field message }
+  }
+}
