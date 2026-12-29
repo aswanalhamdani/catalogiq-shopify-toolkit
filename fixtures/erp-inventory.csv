@@ -1,0 +1,17 @@
+sku,location_id,available,as_of
+AT-100,gid://shopify/Location/501,16,2026-12-28T12:00:00Z
+AT-100,gid://shopify/Location/502,13,2026-12-28T12:00:00Z
+AT-101,gid://shopify/Location/501,15,2026-12-28T12:00:00Z
+AT-101,gid://shopify/Location/502,14,2026-12-28T12:00:00Z
+SU-200,gid://shopify/Location/501,18,2026-12-28T12:00:00Z
+SU-200,gid://shopify/Location/502,19,2026-12-28T12:00:00Z
+CA-300,gid://shopify/Location/501,2,2026-12-28T12:00:00Z
+CA-300,gid://shopify/Location/502,3,2026-12-28T12:00:00Z
+CA-301,gid://shopify/Location/501,8,2026-12-28T12:00:00Z
+CA-301,gid://shopify/Location/502,6,2026-12-28T12:00:00Z
+RI-400,gid://shopify/Location/501,8,2026-12-28T12:00:00Z
+EV-500,gid://shopify/Location/501,11,2026-12-28T12:00:00Z
+HO-700,gid://shopify/Location/501,16,2026-12-28T12:00:00Z
+GL-800,gid://shopify/Location/501,20,2026-12-25T12:00:00Z
+TI-1100,gid://shopify/Location/501,10,2026-12-28T12:00:00Z
+PI-1200,gid://shopify/Location/501,13,2026-12-28T12:00:00Z
