@@ -1,0 +1,10 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const {spawnSync}=require('node:child_process');
+const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
+const cwd=path.resolve(__dirname,'..');
+function run(...args){return spawnSync(process.execPath,['cli.cjs',...args],{cwd,encoding:'utf8'})}
+test('CLI writes JSON and CSV and returns intentional hold exit code 2',()=>{const dir=fs.mkdtempSync(path.join(os.tmpdir(),'catalogiq-'));try{const json=path.join(dir,'review.json'),csv=path.join(dir,'issues.csv');const r=run('--demo','--json',json,'--csv',csv);assert.equal(r.status,2);const file=JSON.parse(fs.readFileSync(json));assert.equal(file.stats.proposals,4);assert.equal(file.stats.blockers,13);assert.match(fs.readFileSync(csv,'utf8'),/INVENTORY_DRIFT/)}finally{fs.rmSync(dir,{recursive:true,force:true})}});
+test('CLI refuses to overwrite existing output',()=>{const dir=fs.mkdtempSync(path.join(os.tmpdir(),'catalogiq-'));try{const json=path.join(dir,'review.json');fs.writeFileSync(json,'keep');const r=run('--demo','--json',json);assert.equal(r.status,1);assert.equal(fs.readFileSync(json,'utf8'),'keep')}finally{fs.rmSync(dir,{recursive:true,force:true})}});
+test('CLI invalid argument and mixed demo/custom fail closed',()=>{assert.equal(run('--bogus').status,1);assert.equal(run('--demo','--catalog','example').status,1);assert.equal(run('--help').status,0)});
+test('CLI clean catalog-only input has partial exit code 3',()=>{const dir=fs.mkdtempSync(path.join(os.tmpdir(),'catalogiq-'));try{const cat=path.join(dir,'clean.jsonl');fs.writeFileSync(cat,JSON.stringify({id:'gid://shopify/Product/1',title:'Fictional part',handle:'part',status:'ACTIVE'})+'\n'+JSON.stringify({id:'gid://shopify/ProductVariant/1',__parentId:'gid://shopify/Product/1',sku:'LOCAL-1',price:'10.00',compareAtPrice:null,inventoryItem:{id:'gid://shopify/InventoryItem/1',tracked:true}}));assert.equal(run('--catalog',cat).status,3);const r=run('--catalog',cat,'--json',cat);assert.equal(r.status,1);assert.match(fs.readFileSync(cat,'utf8'),/Fictional part/)}finally{fs.rmSync(dir,{recursive:true,force:true})}});
