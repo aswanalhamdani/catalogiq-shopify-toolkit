@@ -72,6 +72,6 @@ python -m playwright install --with-deps chromium
 python tests/browser_check.py
 ```
 
-The proposed CI matrix checks Node 22 and 24, and a separate Chromium workflow checks import, filtering, export, responsive layout and local-only behavior. It is prepared but **not yet run on GitHub**. No deployment is configured.
+The CI matrix checks Node 22 and 24, and a separate Chromium workflow checks import, filtering, export, responsive layout and local-only behavior. **All three jobs passed** in [GitHub Actions run #1](https://github.com/aswanalhamdani/catalogiq-shopify-toolkit/actions/runs/52426416014) on December 28, 2026 (release commit `4383e79`). The run generated three downloadable verification artifacts. One non-blocking runner deprecation warning concerns `actions/setup-python@v5`. No deployment is configured.
 
-**Review status:** prepared for owner review. Do not imply publication, production deployment, public licensing, Shopify App Store acceptance or merchant adoption. Choose a license with the owner before public redistribution.
+**Release status:** published as an independent portfolio project with review-only functionality, not a production deployment, official Shopify app or claim of merchant adoption. No license has been selected; public source visibility does not grant a general redistribution license.
