@@ -6,6 +6,8 @@ A local-first development tool for catalog data governance, inventory reconcilia
 
 ![CatalogIQ control center](preview/desktop.png)
 
+For a storefront example, see [how to recheck vehicle fitment when a buyer changes trucks](https://aswanalhamdani.com/notes/fitment). A catalog can pass an import and still leave a stale compatibility badge in a saved cart.
+
 ## What it demonstrates
 
 | Operational risk | Implemented control |
