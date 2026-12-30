@@ -1,8 +1,31 @@
-# CatalogIQ | Shopify catalog intelligence & ERP reconciliation
+# CatalogIQ
 
-**Aswan Alhamdani · Ecommerce engineering portfolio**
+**Which inventory differences should stop a catalog release?** Compare Shopify variants, warehouse quantities and vehicle compatibility rules in your browser. Inspect the evidence for each exception before deciding what to change.
 
-A local-first development tool for catalog data governance, inventory reconciliation and automotive compatibility quality gates. Import a Shopify-format product/variant export and optional normalized inventory/fitment snapshots, identify exceptions, and produce a review plan before a release. Unlike a static demo, the workbench accepts local files and applies the same deterministic engine to custom datasets.
+[Download fictional samples](catalogiq-samples.zip) · [Before and after](comparison.json) · [Contribute](CONTRIBUTING.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
+
+## Try a one-minute audit
+
+1. Open the demo and inspect the **13 blockers** across 16 fictional variants.
+2. Open inventory proposals. For AT-100 at location 501, the storefront shows 12 units and the ERP shows 16. The proposed difference is +4. Confirm the location and count before acting.
+3. Export the JSON plan for review. The app leaves the source data unchanged. Use fictional inputs on shared computers.
+
+### What changes after a recount?
+
+This isolated example uses one SKU at one location. An independent fictional count confirms 16 units. The second run uses a copy of the snapshot in memory.
+
+| Check | Original | After recount |
+| --- | ---: | ---: |
+| Storefront quantity | 12 | 16 |
+| ERP quantity | 16 | 16 |
+| Inventory proposals | 1 | 0 |
+| Decision | Hold | Ready for manual review |
+
+Run `node compare.cjs` to reproduce [both reports](comparison.json). Clearing this one example does not clear the full demo.
+
+### Scale test
+
+The [original benchmark](evidence/benchmark.json) and [repeat run](benchmark-recheck.json) each checked 10,000 synthetic variants at one location. Both found the 100 planted differences and 9,900 matches. Median local parse and audit times were 214 ms and 706 ms respectively across five measured runs each. Hardware and load affect timing. The benchmark excludes rendering, network access and merchant workloads.
 
 ![CatalogIQ control center](preview/desktop.png)
 
@@ -74,6 +97,6 @@ python -m playwright install --with-deps chromium
 python tests/browser_check.py
 ```
 
-The CI matrix checks Node 22 and 24, and a separate Chromium workflow checks import, filtering, export, responsive layout and local-only behavior. **All three jobs passed** in [GitHub Actions run #1](https://github.com/aswanalhamdani/catalogiq-shopify-toolkit/actions/runs/52426416014) on December 28, 2026 (release commit `4383e79`). The run generated three downloadable verification artifacts. One non-blocking runner deprecation warning concerns `actions/setup-python@v5`. No deployment is configured.
+The CI matrix checks Node 22 and 24, and a separate Chromium workflow checks import, filtering, export, responsive layout and local-only behavior. **All three jobs passed** in [GitHub Actions run #1](https://github.com/aswanalhamdani/catalogiq-shopify-toolkit/actions/runs/52426416014) on December 28, 2026 (release commit `4383e79`). The run generated three downloadable verification artifacts. One non-blocking runner deprecation warning concerns `actions/setup-python@v5`.
 
 **Release status:** published as an independent portfolio project with review-only functionality, not a production deployment, official Shopify app or claim of merchant adoption. No license has been selected; public source visibility does not grant a general redistribution license.

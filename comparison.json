@@ -1,0 +1,91 @@
+{
+  "scenario": "Fictional AT-100 at location 501, independent recount",
+  "before": {
+    "schemaVersion": 1,
+    "gate": "hold",
+    "checks": {
+      "catalog": "checked",
+      "inventory": "checked",
+      "fitment": "checked"
+    },
+    "stats": {
+      "products": 1,
+      "variants": 1,
+      "catalogClean": 1,
+      "blockers": 1,
+      "warnings": 0,
+      "matched": 0,
+      "drift": 1,
+      "uncompared": 0,
+      "fitCovered": 1,
+      "proposals": 1
+    },
+    "issues": [
+      {
+        "id": "EX-0001",
+        "severity": "blocker",
+        "domain": "Inventory",
+        "code": "INVENTORY_DRIFT",
+        "sku": "AT-100",
+        "entity": "AT-100",
+        "location": "gid://shopify/Location/501",
+        "message": "Shopify available 12 differs from ERP target 16.",
+        "action": "Review the variance; re-read both sources and approve any adjustment externally.",
+        "details": {
+          "inventoryItemId": "gid://shopify/InventoryItem/1",
+          "variantId": "gid://shopify/ProductVariant/1",
+          "current": 12,
+          "target": 16,
+          "delta": 4,
+          "shopAsOf": "2026-12-28T12:00:00Z",
+          "erpAsOf": "2026-12-28T12:00:00Z"
+        }
+      }
+    ],
+    "proposals": [
+      {
+        "exceptionId": "EX-0001",
+        "sku": "AT-100",
+        "inventoryItemId": "gid://shopify/InventoryItem/1",
+        "locationId": "gid://shopify/Location/501",
+        "expectedCurrent": 12,
+        "proposedTarget": 16,
+        "delta": 4,
+        "reviewRequired": true,
+        "shopAsOf": "2026-12-28T12:00:00Z",
+        "erpAsOf": "2026-12-28T12:00:00Z"
+      }
+    ],
+    "settings": {
+      "maxSkewHours": 24
+    },
+    "notice": "Read-only local analysis; proposals are not executable updates. Re-read, verify, approve, and reconcile before any external change."
+  },
+  "after": {
+    "schemaVersion": 1,
+    "gate": "ready for review",
+    "checks": {
+      "catalog": "checked",
+      "inventory": "checked",
+      "fitment": "checked"
+    },
+    "stats": {
+      "products": 1,
+      "variants": 1,
+      "catalogClean": 1,
+      "blockers": 0,
+      "warnings": 0,
+      "matched": 1,
+      "drift": 0,
+      "uncompared": 0,
+      "fitCovered": 1,
+      "proposals": 0
+    },
+    "issues": [],
+    "proposals": [],
+    "settings": {
+      "maxSkewHours": 24
+    },
+    "notice": "Read-only local analysis; proposals are not executable updates. Re-read, verify, approve, and reconcile before any external change."
+  }
+}
