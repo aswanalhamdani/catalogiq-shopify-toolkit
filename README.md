@@ -2,6 +2,8 @@
 
 Original project by Aswan Alhamdani — [AswanAlhamdani.com](https://aswanalhamdani.com/) · [ORCID iD](https://orcid.org/0009-0004-0637-9135)
 
+[![DOI 10.5281/zenodo.25808225](https://zenodo.org/badge/DOI/10.5281/zenodo.25808225.svg)](https://doi.org/10.5281/zenodo.25808225)
+
 **Which inventory differences should stop a catalog release?** Compare Shopify variants, warehouse quantities and vehicle compatibility rules in your browser. Inspect the evidence for each exception before deciding what to change.
 
 [Download fictional samples](catalogiq-samples.zip) · [Before and after](comparison.json) · [Contribute](CONTRIBUTING.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
