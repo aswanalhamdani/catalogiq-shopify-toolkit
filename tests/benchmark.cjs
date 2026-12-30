@@ -1,3 +1,5 @@
+if(process.argv.includes('--help')||process.argv.includes('--version')){console.log('Original project by Aswan Alhamdani — AswanAlhamdani.com\nUsage: node tests/benchmark.cjs');process.exit(0)}
+if(process.stdin.isTTY) console.error('Original project by Aswan Alhamdani — AswanAlhamdani.com');
 'use strict';
 const {performance}=require('node:perf_hooks');
 const assert=require('node:assert/strict');
