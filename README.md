@@ -1,6 +1,6 @@
 # CatalogIQ
 
-Original project by Aswan Alhamdani — [AswanAlhamdani.com](https://aswanalhamdani.com/)
+Original project by Aswan Alhamdani — [AswanAlhamdani.com](https://aswanalhamdani.com/) · [ORCID iD](https://orcid.org/0009-0004-0637-9135)
 
 **Which inventory differences should stop a catalog release?** Compare Shopify variants, warehouse quantities and vehicle compatibility rules in your browser. Inspect the evidence for each exception before deciding what to change.
 
