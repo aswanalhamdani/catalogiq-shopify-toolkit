@@ -2,7 +2,10 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path');
 const {parseInput,audit,exportCSV,exportJSON,MAX_BYTES}=require('./engine.js');
-const usage='Usage: node cli.cjs --demo [--json REPORT.json] [--csv ISSUES.csv] [--max-skew 24]\n   or: node cli.cjs --catalog products.jsonl [--shop shopify.csv --erp erp.csv] [--fitment fitment.csv] [--json REPORT.json] [--csv ISSUES.csv]';
+const credit='Original project by Aswan Alhamdani — AswanAlhamdani.com';
+if(['--version','-v'].includes(process.argv[2])) {console.log(credit+'\n'+require('./package.json').version);process.exit(0)}
+if(process.stdin.isTTY && !process.argv.includes('--help')) console.error(credit);
+const usage=credit+'\n'+'Usage: node cli.cjs --demo [--json REPORT.json] [--csv ISSUES.csv] [--max-skew 24]\n   or: node cli.cjs --catalog products.jsonl [--shop shopify.csv --erp erp.csv] [--fitment fitment.csv] [--json REPORT.json] [--csv ISSUES.csv]';
 function main(args){
   const opts={},allowed=new Set(['catalog','shop','erp','fitment','json','csv','max-skew']);
   for(let i=0;i<args.length;i++){

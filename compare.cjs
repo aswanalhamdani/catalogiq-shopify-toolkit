@@ -1,3 +1,5 @@
+if(process.argv.includes('--help')||process.argv.includes('--version')){console.log('Original project by Aswan Alhamdani — AswanAlhamdani.com\nUsage: node compare.cjs');process.exit(0)}
+if(process.stdin.isTTY) console.error('Original project by Aswan Alhamdani — AswanAlhamdani.com');
 /** Reproduce a one-location inventory review using only the repository's fictional inputs. */
 const fs = require('node:fs')
 const path = require('node:path')

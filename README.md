@@ -1,5 +1,7 @@
 # CatalogIQ
 
+Original project by Aswan Alhamdani — [AswanAlhamdani.com](https://aswanalhamdani.com/)
+
 **Which inventory differences should stop a catalog release?** Compare Shopify variants, warehouse quantities and vehicle compatibility rules in your browser. Inspect the evidence for each exception before deciding what to change.
 
 [Download fictional samples](catalogiq-samples.zip) · [Before and after](comparison.json) · [Contribute](CONTRIBUTING.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
@@ -100,3 +102,7 @@ python tests/browser_check.py
 The CI matrix checks Node 22 and 24, and a separate Chromium workflow checks import, filtering, export, responsive layout and local-only behavior. **All three jobs passed** in [GitHub Actions run #1](https://github.com/aswanalhamdani/catalogiq-shopify-toolkit/actions/runs/52426416014) on December 28, 2026 (release commit `4383e79`). The run generated three downloadable verification artifacts. One non-blocking runner deprecation warning concerns `actions/setup-python@v5`.
 
 **Release status:** published as an independent portfolio project with review-only functionality, not a production deployment, official Shopify app or claim of merchant adoption. No license has been selected; public source visibility does not grant a general redistribution license.
+
+## License
+
+Original code and documentation are covered by the [Aswan Alhamdani Visible Attribution License 1.0](LICENSE). Keep the linked credit visible in modified and hosted versions.
